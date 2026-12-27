@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 12: Active Directory: usuários, grupos, GPO, menor privilégio e identidade híbrida | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 12 de 20</p>
+<h1>Active Directory: usuários, grupos, GPO, menor privilégio e identidade híbrida</h1>
+<p class="datas">Manhã: <span data-aula="12" data-turma="0">–</span> · Noite: <span data-aula="12" data-turma="1">–</span></p>
+<p class="objetivo">Organizar identidades e acessos de uma empresa com o Active Directory.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Domínio, árvore, floresta e controlador de domínio</li>
+<li>Unidades organizacionais</li>
+<li>Usuários, computadores e grupos</li>
+<li>Escopos de grupo e atribuição de permissões por função</li>
+<li>Diretivas de grupo (GPO): herança, precedência e teste</li>
+<li>Políticas de senha e bloqueio</li>
+<li>Princípio do menor privilégio</li>
+<li>Identidade híbrida com Microsoft Entra ID e autenticação multifator</li>
+</ul>
+<h2>Atividade</h2>
+<p>Estudo de caso de uma empresa fictícia: criar o domínio, a estrutura de setores, os usuários e grupos, aplicar GPOs e validar em uma estação cliente.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Leia o caso da empresa fictícia e desenhe os setores, as pessoas e os acessos de cada um.</li>
+<li>Instale o Active Directory e promova o servidor a controlador de domínio.</li>
+<li>Crie as unidades organizacionais, os grupos e os usuários. Dê permissões a grupos, nunca a pessoas.</li>
+<li>Crie uma GPO de senha e bloqueio no domínio e uma GPO específica para um setor.</li>
+<li>Ingresse a estação cliente no domínio e valide as políticas.</li>
+<li>Teste um acesso permitido e um negado e guarde a evidência dos dois.</li>
+</ol>
+<h3>Comandos principais</h3>
+<pre><code>Install-WindowsFeature AD-Domain-Services -IncludeManagementTools
+Install-ADDSForest -DomainName "empresa.internal"
+New-ADOrganizationalUnit -Name "Financeiro"
+New-ADGroup -Name "GG_Financeiro" -GroupScope Global -Path "OU=Financeiro,DC=empresa,DC=internal"
+# na estação cliente
+gpupdate /force
+gpresult /r</code></pre>
+<h2>O que registrar</h2>
+<p>Estrutura do domínio documentada e teste que mostra o acesso permitido e o negado por setor.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana13.html">Active Directory</a></li>
+<li><a href="semana14.html">Usuários e grupos no AD</a></li>
+<li><a href="semana15.html">Diretivas de grupo (GPO)</a></li>
+<li><a href="https://learn.microsoft.com/windows-server/" target="_blank" rel="noopener">Documentação do Windows Server</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula11.html">← Aula 11</a><a href="aula13.html">Aula 13 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

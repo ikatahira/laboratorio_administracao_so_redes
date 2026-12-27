@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 9: Firewall de código aberto: NAT, VLANs e VPN com WireGuard | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 9 de 20</p>
+<h1>Firewall de código aberto: NAT, VLANs e VPN com WireGuard</h1>
+<p class="datas">Manhã: <span data-aula="9" data-turma="0">–</span> · Noite: <span data-aula="9" data-turma="1">–</span></p>
+<p class="objetivo">Segmentar a rede e controlar o tráfego com um firewall de código aberto.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Firewall com estado (stateful) e ordem das regras</li>
+<li>Política de negar por padrão</li>
+<li>NAT e redirecionamento de portas</li>
+<li>VLANs (802.1Q), portas de acesso e tronco</li>
+<li>Separação das redes de administração, usuários e convidados</li>
+<li>VPN: conceito, chaves públicas e privadas no WireGuard</li>
+<li>Registro de eventos (logs)</li>
+</ul>
+<h2>Atividade</h2>
+<p>Instalação do OPNsense ou pfSense em máquina virtual, criação de VLANs e regras entre elas e configuração de um acesso remoto por WireGuard, aplicados ao projeto da equipe.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Instale o OPNsense ou o pfSense em máquina virtual com pelo menos duas interfaces, WAN e LAN.</li>
+<li>Crie as VLANs de administração, usuários e convidados e defina o endereço de cada rede.</li>
+<li>Comece com a política de negar por padrão e libere só o necessário, com a justificativa de cada regra.</li>
+<li>Teste um acesso que deve funcionar e um que deve ser bloqueado e localize os dois nos registros do firewall.</li>
+<li>Configure o WireGuard, conecte um cliente e verifique o acesso ao servidor pela VPN.</li>
+</ol>
+<h3>Exemplo de configuração do cliente WireGuard</h3>
+<pre><code>[Interface]
+PrivateKey = CHAVE_PRIVADA_DO_CLIENTE
+Address = 10.10.10.2/32
+
+[Peer]
+PublicKey = CHAVE_PUBLICA_DO_SERVIDOR
+Endpoint = ENDERECO_DO_FIREWALL:51820
+AllowedIPs = 10.10.10.0/24, 192.168.10.0/24</code></pre>
+<h2>O que registrar</h2>
+<p>Tabela de regras justificada, teste de acesso permitido e bloqueado e VPN conectada.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana04-vlan.html">VLANs</a></li>
+<li><a href="semana04-router.html">Roteadores e roteamento</a></li>
+<li><a href="semana5_04.html">NAT e acesso à internet por firewall</a></li>
+<li><a href="https://docs.opnsense.org/" target="_blank" rel="noopener">Documentação do OPNsense</a> (site externo)</li>
+<li><a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener">Guia rápido do WireGuard</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula08.html">← Aula 8</a><a href="aula10.html">Aula 10 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

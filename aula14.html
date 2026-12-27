@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 14: Servidor Linux: usuários, permissões, systemd e SSH com chaves | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 14 de 20</p>
+<h1>Servidor Linux: usuários, permissões, systemd e SSH com chaves</h1>
+<p class="datas">Manhã: <span data-aula="14" data-turma="0">–</span> · Noite: <span data-aula="14" data-turma="1">–</span></p>
+<p class="objetivo">Administrar um servidor Linux com acesso remoto seguro.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Distribuições para servidor, como Debian e Ubuntu Server</li>
+<li>Estrutura de diretórios</li>
+<li>Usuários, grupos e sudo</li>
+<li>Permissões rwx, chmod, chown e umask</li>
+<li>Gerenciamento de pacotes</li>
+<li>Serviços com systemd: systemctl e journalctl</li>
+<li>SSH: par de chaves, desativação do login de root e por senha</li>
+<li>Firewall com ufw ou nftables e bloqueio de tentativas com Fail2ban</li>
+</ul>
+<h2>Atividade</h2>
+<p>Roteiro guiado em máquina virtual: criar usuários por função, ajustar permissões, configurar o SSH com chaves e analisar os registros de acesso.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Crie um usuário para cada função e dê acesso ao <code>sudo</code> só a quem administra o servidor.</li>
+<li>Crie um diretório de trabalho, defina dono e grupo e teste as permissões com dois usuários diferentes.</li>
+<li>Gere o par de chaves no computador cliente e copie só a chave pública para o servidor.</li>
+<li>Mantenha uma sessão aberta, desative o login de root e por senha e teste a conexão em outra janela.</li>
+<li>Libere o SSH no firewall antes de ativá-lo e configure o Fail2ban.</li>
+<li>Analise os registros de acesso e identifique uma tentativa aceita e uma recusada.</li>
+</ol>
+<h3>Comandos principais</h3>
+<pre><code>sudo adduser ana &amp;&amp; sudo usermod -aG sudo ana
+ssh-keygen -t ed25519                 # no cliente
+ssh-copy-id ana@192.168.10.20         # no cliente
+# em /etc/ssh/sshd_config.d/10-lab.conf
+PermitRootLogin no
+PasswordAuthentication no
+# validar e aplicar
+sudo sshd -t &amp;&amp; sudo systemctl reload ssh
+sudo ufw allow OpenSSH &amp;&amp; sudo ufw enable
+sudo journalctl -u ssh --since today</code></pre>
+<h2>O que registrar</h2>
+<p>Servidor acessível somente por chave, com permissões testadas e comandos comentados no repositório da equipe.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana06_01.html">Primeiros passos: usuários no Linux</a></li>
+<li><a href="semana06.html">Usuários e permissões</a></li>
+<li><a href="semana06_2.html">Gestão de usuários e controle de acesso</a></li>
+<li><a href="semana05_02.html">Netplan e firewall UFW</a></li>
+<li><a href="semana07.html">Configuração de rede no Linux</a></li>
+</ul>
+<p class="suave">Os roteiros de apoio usam o Ubuntu em VirtualBox. Os comandos valem para a aula; o ambiente de virtualização pode mudar.</p>
+<nav class="navega" aria-label="Entre aulas"><a href="aula13.html">← Aula 13</a><a href="aula15.html">Aula 15 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

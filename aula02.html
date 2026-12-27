@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 2: Infraestrutura física do laboratório e documentação da topologia | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 2 de 20</p>
+<h1>Infraestrutura física do laboratório e documentação da topologia</h1>
+<p class="datas">Manhã: <span data-aula="2" data-turma="0">–</span> · Noite: <span data-aula="2" data-turma="1">–</span></p>
+<p class="objetivo">Reconhecer os componentes físicos do laboratório e documentar a rede de forma padronizada.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<div class="aviso"><p><strong>Começa a missão 1: A empresa abre as portas.</strong> Deixar a rede física pronta para o primeiro dia de trabalho. Na demonstração, outra equipe usa só a documentação de vocês para achar um ponto de rede e testá-lo. <a href="projeto.html#missoes">Ver as missões</a></p></div>
+<h2>Conteúdo</h2>
+<ul>
+<li>Switches, roteadores, pontos de acesso, servidores, racks e pontos de rede</li>
+<li>Topologia física e topologia lógica</li>
+<li>Plano de endereçamento IP e máscaras</li>
+<li>Padrão de nomes e etiquetas</li>
+<li>Inventário de ativos</li>
+<li>Diagramas de rede e controle de versão com Git (repositório, commit e histórico)</li>
+</ul>
+<h2>Atividade</h2>
+<p>Levantamento em equipe dos equipamentos e conexões do laboratório, desenho do diagrama em ferramenta livre, como o draw.io, e publicação no repositório da equipe.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Percorra o laboratório e registre cada equipamento: tipo, marca, modelo, portas, local e etiqueta.</li>
+<li>Desenhe a topologia física (onde cada cabo chega) e depois a topologia lógica (redes, endereços e gateway).</li>
+<li>Defina o plano de endereçamento e um padrão de nomes, por exemplo <code>SW-LAB1-01</code> para o primeiro switch do laboratório 1.</li>
+<li>Crie o repositório da equipe e envie o inventário e o diagrama, também em PNG ou PDF para facilitar a leitura.</li>
+<li>Troque com outra equipe: ela tenta localizar um equipamento usando só a documentação de vocês.</li>
+</ol>
+<h3>Comandos de Git usados na aula</h3>
+<pre><code>git clone ENDERECO_DO_REPOSITORIO
+git add inventario.csv diagrama.drawio
+git commit -m "Adiciona inventário e diagrama do laboratório"
+git push</code></pre>
+<h2>O que registrar</h2>
+<p>Inventário e diagrama físico e lógico, com versão registrada no Git e revisão feita por outra equipe.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana04.html">Switches, roteadores e access points</a></li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula01.html">← Aula 1</a><a href="aula03.html">Aula 3 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

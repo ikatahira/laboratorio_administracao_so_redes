@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 13: Serviços de rede: DNS e DHCP | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 13 de 20</p>
+<h1>Serviços de rede: DNS e DHCP</h1>
+<p class="datas">Manhã: <span data-aula="13" data-turma="0">–</span> · Noite: <span data-aula="13" data-turma="1">–</span></p>
+<p class="objetivo">Implantar e diagnosticar os serviços que sustentam a comunicação na rede.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>DNS: hierarquia, zonas direta e reversa, registros A, AAAA, CNAME, MX, PTR e SRV, encaminhadores e cache</li>
+<li>Relação do DNS com o Active Directory</li>
+<li>DHCP: processo DORA, escopo, exclusões, reservas, tempo de concessão e opções de gateway e DNS</li>
+<li>Riscos: DHCP não autorizado e envenenamento de cache</li>
+</ul>
+<h2>Atividade</h2>
+<p>Configuração dos dois serviços e solução de falhas provocadas, com nslookup, dig, ipconfig e Wireshark para acompanhar as trocas de mensagens.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Confira a zona direta criada com o domínio e crie a zona reversa.</li>
+<li>Adicione um registro A e um CNAME para um serviço da empresa e teste os dois.</li>
+<li>Instale o DHCP, autorize o servidor no domínio e crie o escopo com exclusões, uma reserva e as opções de gateway e DNS.</li>
+<li>Renove o endereço no cliente e acompanhe no Wireshark as quatro mensagens do processo DORA.</li>
+<li>Resolva as falhas provocadas pelo professor e preencha a ficha com sintoma, causa e correção.</li>
+</ol>
+<h3>Comandos principais</h3>
+<pre><code>Install-WindowsFeature DHCP -IncludeManagementTools
+Add-DhcpServerInDC
+Add-DhcpServerv4Scope -Name "Usuarios" -StartRange 192.168.10.100 -EndRange 192.168.10.200 -SubnetMask 255.255.255.0
+Set-DhcpServerv4OptionValue -ScopeId 192.168.10.0 -Router 192.168.10.1 -DnsServer 192.168.10.10
+Add-DnsServerResourceRecordA -Name "intranet" -ZoneName "empresa.internal" -IPv4Address 192.168.10.20
+# no cliente
+ipconfig /renew
+nslookup intranet.empresa.internal 192.168.10.10</code></pre>
+<h2>O que registrar</h2>
+<p>Serviços respondendo aos clientes e ficha de diagnóstico com sintoma, causa e correção de cada falha.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana16.html">DHCP e DNS no Windows</a></li>
+<li><a href="semana08.html">DNS com BIND9 no Linux</a></li>
+<li><a href="https://learn.microsoft.com/windows-server/" target="_blank" rel="noopener">Documentação do Windows Server</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula12.html">← Aula 12</a><a href="aula14.html">Aula 14 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

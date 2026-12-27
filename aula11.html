@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 11: Windows Server 2025: instalação e configuração segura inicial | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 11 de 20</p>
+<h1>Windows Server 2025: instalação e configuração segura inicial</h1>
+<p class="datas">Manhã: <span data-aula="11" data-turma="0">–</span> · Noite: <span data-aula="11" data-turma="1">–</span></p>
+<p class="objetivo">Instalar o Windows Server 2025 e aplicar uma configuração inicial segura.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<div class="aviso"><p><strong>Começa a missão 3: O servidor caiu.</strong> Recuperar um serviço perdido seguindo o manual de operação da própria equipe. <a href="projeto.html#missoes">Ver as missões</a></p></div>
+<h2>Conteúdo</h2>
+<ul>
+<li>Edições Standard e Datacenter</li>
+<li>Server Core e Desktop Experience</li>
+<li>Requisitos e licenciamento</li>
+<li>Nome do servidor, IP fixo, fuso horário e atualizações</li>
+<li>Server Manager, Windows Admin Center e PowerShell</li>
+<li>Redução da superfície de ataque: serviços desnecessários, Microsoft Defender, firewall local, contas administrativas e linhas de base de segurança</li>
+</ul>
+<h2>Atividade</h2>
+<p>Instalação em máquina virtual, configuração por interface e por PowerShell e aplicação do checklist de segurança, com comparação do servidor antes e depois.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Consulte os requisitos na documentação oficial e crie a máquina virtual do servidor.</li>
+<li>Instale o Windows Server 2025 com Desktop Experience e registre a edição escolhida.</li>
+<li>Configure nome, IP fixo, fuso horário e atualizações, primeiro pela interface e depois por PowerShell.</li>
+<li>Tire um retrato do servidor antes do checklist: serviços ativos, portas abertas e contas administrativas.</li>
+<li>Aplique o checklist de segurança e compare o antes e o depois.</li>
+<li>Crie um snapshot identificado. Ele será o ponto de partida da próxima aula.</li>
+</ol>
+<h3>Configuração inicial por PowerShell (ajuste nomes e endereços)</h3>
+<pre><code>New-NetIPAddress -InterfaceAlias "Ethernet" -IPAddress 192.168.10.10 -PrefixLength 24 -DefaultGateway 192.168.10.1
+Set-DnsClientServerAddress -InterfaceAlias "Ethernet" -ServerAddresses 192.168.10.1
+Set-TimeZone -Id "E. South America Standard Time"
+Get-NetFirewallProfile | Select-Object Name, Enabled
+Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled
+Rename-Computer -NewName "SRV01" -Restart</code></pre>
+<h2>O que registrar</h2>
+<p>Servidor pronto para receber serviços, checklist preenchido e snapshot identificado.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana12.html">Instalação do Windows Server</a></li>
+<li><a href="https://learn.microsoft.com/en-us/windows-server/get-started/hardware-requirements" target="_blank" rel="noopener">Requisitos de hardware do Windows Server</a> (site externo)</li>
+</ul>
+<p class="suave">A página de apoio cita o Windows Server 2019/2022. Em 2027/1 usamos a versão 2025.</p>
+<nav class="navega" aria-label="Entre aulas"><a href="aula10.html">← Aula 10</a><a href="aula12.html">Aula 12 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

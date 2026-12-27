@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 16: Automação e continuidade: PowerShell, Ansible, backup 3-2-1 e monitoramento com Zabbix | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 16 de 20</p>
+<h1>Automação e continuidade: PowerShell, Ansible, backup 3-2-1 e monitoramento com Zabbix</h1>
+<p class="datas">Manhã: <span data-aula="16" data-turma="0">–</span> · Noite: <span data-aula="16" data-turma="1">–</span></p>
+<p class="objetivo">Automatizar tarefas e planejar a continuidade dos serviços.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Scripts em PowerShell e Shell</li>
+<li>Ansible: inventário, módulos, playbooks e idempotência</li>
+<li>Regra de backup 3-2-1, tipos completo, incremental e diferencial, RPO e RTO, cópia imutável contra ransomware e teste de restauração</li>
+<li>Monitoramento com Zabbix: agentes, itens, gatilhos, alertas e painéis</li>
+</ul>
+<h2>Atividade</h2>
+<p>Cada grupo automatiza uma tarefa do projeto, agenda um backup, faz a restauração e cria um alerta; a IA generativa pode apoiar o script, desde que o grupo revise, teste e explique cada linha.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Escolha uma tarefa repetitiva do projeto e automatize-a com PowerShell, Shell ou Ansible.</li>
+<li>Se usar IA generativa, revise, teste e saiba explicar cada linha do script.</li>
+<li>Execute o playbook duas vezes: na segunda, nada deve mudar. Isso é idempotência.</li>
+<li>Agende o backup de uma pasta do servidor e planeje as cópias pela regra 3-2-1.</li>
+<li>Apague um arquivo de teste e restaure-o do backup. Registre quanto tempo levou.</li>
+<li>Cadastre o servidor no Zabbix, crie um alerta e provoque a condição para vê-lo disparar.</li>
+</ol>
+<h3>Playbook de exemplo (site.yml)</h3>
+<pre><code>- name: Preparar servidores web
+  hosts: web
+  become: true
+  tasks:
+    - name: Instalar o nginx
+      ansible.builtin.apt:
+        name: nginx
+        state: present
+        update_cache: true
+    - name: Manter o serviço ativo
+      ansible.builtin.service:
+        name: nginx
+        state: started
+        enabled: true</code></pre>
+<h3>Executar e testar</h3>
+<pre><code>ansible-playbook -i inventario.ini site.yml --check
+ansible-playbook -i inventario.ini site.yml</code></pre>
+<h2>O que registrar</h2>
+<p>Script comentado, prova de restauração do backup e painel de monitoramento ativo.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana10.html">Shell script</a></li>
+<li><a href="semana11.html">Scripts avançados e cron</a></li>
+<li><a href="semana18.html">PowerShell</a></li>
+<li><a href="semana19.html">Monitoramento e backup</a></li>
+<li><a href="https://docs.ansible.com/" target="_blank" rel="noopener">Documentação do Ansible</a> (site externo)</li>
+<li><a href="https://www.zabbix.com/documentation" target="_blank" rel="noopener">Documentação do Zabbix</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula15.html">← Aula 15</a><a href="aula17.html">Aula 17 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

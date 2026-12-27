@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 15: Contêineres com Docker ou Podman: publicação de um serviço web | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 15 de 20</p>
+<h1>Contêineres com Docker ou Podman: publicação de um serviço web</h1>
+<p class="datas">Manhã: <span data-aula="15" data-turma="0">–</span> · Noite: <span data-aula="15" data-turma="1">–</span></p>
+<p class="objetivo">Publicar um serviço web em contêiner e compreender a diferença em relação à máquina virtual.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Imagem, contêiner, camadas e registro de imagens</li>
+<li>Docker e Podman</li>
+<li>Ciclo de vida: baixar, executar, parar e remover</li>
+<li>Mapeamento de portas, volumes e redes</li>
+<li>Dockerfile e Compose</li>
+<li>Boas práticas: imagens oficiais e pequenas, usuário sem privilégios, segredos fora da imagem e atualização</li>
+<li>Proxy reverso e HTTPS</li>
+</ul>
+<h2>Atividade</h2>
+<p>Leitura e vídeo antes da aula; em dupla, criação de uma imagem com um site simples, uso de volume para manter os dados e publicação do serviço com Compose.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Antes da aula, estude o material indicado e anote a diferença entre imagem, contêiner e máquina virtual.</li>
+<li>Em dupla, crie a pasta <code>site</code> com uma página simples e o Dockerfile.</li>
+<li>Suba o serviço com Compose e acesse a página de outro computador do laboratório.</li>
+<li>Altere a página pelo volume, recrie o contêiner e comprove que o conteúdo permaneceu.</li>
+<li>Revise as boas práticas: imagem oficial, nenhuma senha nos arquivos e versão da imagem registrada.</li>
+<li>Envie os arquivos de configuração para o Git.</li>
+</ol>
+<h3>Dockerfile</h3>
+<pre><code>FROM nginx:alpine
+COPY site/ /usr/share/nginx/html/</code></pre>
+<h3>compose.yaml</h3>
+<pre><code>services:
+  web:
+    build: .
+    ports:
+      - "8080:80"
+    volumes:
+      - ./site:/usr/share/nginx/html:ro
+    restart: unless-stopped</code></pre>
+<h3>Comandos</h3>
+<pre><code>docker compose up -d --build
+docker compose ps
+docker compose logs web
+docker compose down</code></pre>
+<h2>O que registrar</h2>
+<p>Serviço web acessível na rede do laboratório e arquivos de configuração versionados no Git.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Documentação do Docker</a> (site externo)</li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula14.html">← Aula 14</a><a href="aula16.html">Aula 16 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

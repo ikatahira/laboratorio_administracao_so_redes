@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 6: Revisão e recuperação contínua: cabeamento, fibra e rack | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 6 de 20</p>
+<h1>Revisão e recuperação contínua: cabeamento, fibra e rack</h1>
+<p class="datas">Manhã: <span data-aula="6" data-turma="0">–</span> · Noite: <span data-aula="6" data-turma="1">–</span></p>
+<p class="objetivo">Corrigir as dificuldades observadas na primeira entrega antes de avançar para a rede lógica.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Erros comuns de crimpagem e de sequência de pares</li>
+<li>Continuidade, pares trocados e perda de sinal</li>
+<li>Limpeza e manuseio de conectores ópticos</li>
+<li>Organização e identificação no rack</li>
+<li>Diagnóstico por camadas, do cabo ao endereço IP</li>
+<li>Comandos ping, ipconfig, ip e tracert ou traceroute</li>
+</ul>
+<h2>Atividade</h2>
+<p>Tutoria entre pares, com alunos que já dominam cada técnica apoiando os colegas; nova prática dirigida às lacunas de cada um e melhoria da documentação da equipe.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Leia o feedback da E1 e escolha as duas técnicas que mais precisa treinar.</li>
+<li>Forme dupla com um colega que já domina a técnica e refaça a prática com ele.</li>
+<li>Diagnostique por camadas: cabo e luz da porta, endereço IP, gateway e, por último, nomes.</li>
+<li>Meça de novo os enlaces corrigidos e compare com o resultado anterior.</li>
+<li>Escreva a autoavaliação e o plano de reentrega da E1.</li>
+</ol>
+<h3>Comandos de diagnóstico</h3>
+<pre><code>Windows:  ipconfig /all    ping 192.168.10.1    tracert 8.8.8.8
+Linux:    ip -br address   ping -c 4 192.168.10.1   traceroute 8.8.8.8</code></pre>
+<h2>O que registrar</h2>
+<p>Nova medição dos enlaces corrigidos, autoavaliação e plano de melhoria para a reentrega da E1.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="semana02.html">Crimpagem passo a passo</a></li>
+<li><a href="fibraoptica.html">Operação Núcleo: fibra óptica</a></li>
+<li><a href="semana03.html">Patch panel, keystone e racks</a></li>
+</ul>
+<nav class="navega" aria-label="Entre aulas"><a href="aula05.html">← Aula 5</a><a href="aula07.html">Aula 7 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>

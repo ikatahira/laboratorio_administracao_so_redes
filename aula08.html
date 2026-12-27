@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 8: Virtualização de servidores com Proxmox VE ou Hyper-V: VMs, redes virtuais e snapshots | ISO103 2027/1</title>
+<link rel="stylesheet" href="estilo-2027.css">
+</head>
+<body>
+<header class="topo">
+<div class="largura">
+<a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
+<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+</div>
+</header>
+<main class="largura">
+<p class="suave">Aula 8 de 20</p>
+<h1>Virtualização de servidores com Proxmox VE ou Hyper-V: VMs, redes virtuais e snapshots</h1>
+<p class="datas">Manhã: <span data-aula="8" data-turma="0">–</span> · Noite: <span data-aula="8" data-turma="1">–</span></p>
+<p class="objetivo">Criar e administrar máquinas virtuais em um ambiente de servidores.</p>
+<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<h2>Conteúdo</h2>
+<ul>
+<li>Hipervisores tipo 1 e tipo 2</li>
+<li>Proxmox VE e Hyper-V</li>
+<li>Alocação de CPU, memória e disco</li>
+<li>Imagens ISO e modelos (templates)</li>
+<li>Discos virtuais e provisionamento dinâmico</li>
+<li>Redes virtuais em modo bridge, NAT e interna</li>
+<li>Snapshots e por que não substituem backup</li>
+<li>Licenciamento e consumo de recursos</li>
+</ul>
+<h2>Atividade</h2>
+<p>Roteiro guiado em dupla: criar duas máquinas virtuais, ligá-las em uma rede interna, testar a comunicação, gerar um snapshot, provocar uma falha e restaurar o estado anterior.</p>
+<h3>Passo a passo</h3>
+<ol>
+<li>Em dupla, crie duas máquinas virtuais no Proxmox VE ou no Hyper-V e registre CPU, memória e disco de cada uma.</li>
+<li>Ligue as duas a uma rede interna e configure endereços da mesma sub-rede.</li>
+<li>Teste a comunicação com <code>ping</code> nos dois sentidos. Se falhar, confira a rede virtual e o firewall do sistema.</li>
+<li>Crie um snapshot com nome claro, como <code>antes-da-falha</code>.</li>
+<li>Provoque uma falha controlada, restaure o snapshot e comprove que a máquina voltou ao estado anterior.</li>
+<li>Explique no portfólio por que o snapshot não substitui o backup.</li>
+</ol>
+<h2>O que registrar</h2>
+<p>Máquinas virtuais em funcionamento, com o registro das configurações e do teste de restauração no portfólio.</p>
+<h2>Material de apoio</h2>
+<ul>
+<li><a href="análiseartigo.html">Modos de rede em máquinas virtuais</a></li>
+<li><a href="semana05.html">Instalação de máquinas virtuais Linux</a></li>
+<li><a href="https://pve.proxmox.com/pve-docs/" target="_blank" rel="noopener">Documentação do Proxmox VE</a> (site externo)</li>
+</ul>
+<p class="suave">Os exemplos de apoio usam o VirtualBox. Os modos de rede são os mesmos conceitos no Proxmox VE e no Hyper-V.</p>
+<nav class="navega" aria-label="Entre aulas"><a href="aula07.html">← Aula 7</a><a href="aula09.html">Aula 9 →</a></nav>
+</main>
+<footer class="largura rodape">
+<p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
+</footer>
+<script src="cronograma.js"></script>
+</body>
+</html>
