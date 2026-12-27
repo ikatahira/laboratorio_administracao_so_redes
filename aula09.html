@@ -10,10 +10,18 @@
 <header class="topo">
 <div class="largura">
 <a class="marca" href="index.html">ISO103 <span>2027/1</span></a>
-<nav aria-label="Principal"><a href="index.html">Aulas</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
+<nav aria-label="Principal"><a href="index.html">Curso</a><a href="cronograma.html">Cronograma</a><a href="projeto.html">Projeto e avaliação</a><a href="plano-2027-1.html">Plano de ensino</a></nav>
 </div>
 </header>
-<main class="largura">
+<div class="faixa">
+<div class="largura">
+<p class="curso">Laboratório de Administração de Sistemas Operacionais de Redes</p>
+<nav aria-label="Seções do curso"><ul class="abas"><li><a href="index.html">Apresentação</a></li><li><a href="parte1.html">Rede física</a></li><li><a href="parte2.html" class="ativa">Rede segura</a></li><li><a href="parte3.html">Servidores e serviços</a></li><li><a href="parte4.html">Recuperação e encerramento</a></li></ul></nav>
+</div>
+</div>
+<div class="largura pagina">
+<main>
+<nav aria-label="Aulas desta parte"><ul class="fichas"><li class="rotulo">Aulas</li><li><a href="aula07.html" aria-label="Aula 7">7</a></li><li><a href="aula08.html" aria-label="Aula 8">8</a></li><li><a href="aula09.html" aria-current="page" aria-label="Aula 9">9</a></li><li><a href="aula10.html" aria-label="Aula 10">10</a></li></ul></nav>
 <section class="slide">
 <div>
 <p class="olho">AULA 09 · 2027/1</p>
@@ -28,9 +36,10 @@
 <p>Tabela de regras justificada, teste de acesso permitido e bloqueado e VPN conectada.</p>
 </div>
 </section>
-<p class="datas">Manhã: <span data-aula="9" data-turma="0">–</span> · Noite: <span data-aula="9" data-turma="1">–</span></p>
-<p class="suave"><a href="projeto.html#missao-2">Missão 2: Chamado urgente</a></p>
-<p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
+<dl class="quadro">
+<div><dt>Manhã</dt><dd><span data-aula="9" data-turma="0">–</span></dd></div>
+<div><dt>Noite</dt><dd><span data-aula="9" data-turma="1">–</span></dd></div>
+</dl>
 <h2>Conteúdo</h2>
 <ul>
 <li>Firewall com estado (stateful) e ordem das regras</li>
@@ -41,7 +50,8 @@
 <li>VPN: conceito, chaves públicas e privadas no WireGuard</li>
 <li>Registro de eventos (logs)</li>
 </ul>
-<h2>Passo a passo da atividade</h2>
+<h2>O que fazer nesta aula</h2>
+<div class="fazer">
 <ol>
 <li>Instale o OPNsense ou o pfSense em máquina virtual com pelo menos duas interfaces, WAN e LAN.</li>
 <li>Crie as VLANs de administração, usuários e convidados e defina o endereço de cada rede.</li>
@@ -49,6 +59,7 @@
 <li>Teste um acesso que deve funcionar e um que deve ser bloqueado e localize os dois nos registros do firewall.</li>
 <li>Configure o WireGuard, conecte um cliente e verifique o acesso ao servidor pela VPN.</li>
 </ol>
+</div>
 <h3>Exemplo de configuração do cliente WireGuard</h3>
 <pre><code>[Interface]
 PrivateKey = CHAVE_PRIVADA_DO_CLIENTE
@@ -58,19 +69,34 @@ Address = 10.10.10.2/32
 PublicKey = CHAVE_PUBLICA_DO_SERVIDOR
 Endpoint = ENDERECO_DO_FIREWALL:51820
 AllowedIPs = 10.10.10.0/24, 192.168.10.0/24</code></pre>
-<h2>Material de apoio</h2>
-<ul>
-<li><a href="semana04-vlan.html">VLANs</a></li>
-<li><a href="semana04-router.html">Roteadores e roteamento</a></li>
-<li><a href="semana5_04.html">NAT e acesso à internet por firewall</a></li>
-<li><a href="https://docs.opnsense.org/" target="_blank" rel="noopener">Documentação do OPNsense</a> (site externo)</li>
-<li><a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener">Guia rápido do WireGuard</a> (site externo)</li>
+<h2>Atividades e materiais</h2>
+<ul class="itens">
+<li><a data-slides hidden href="#" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg><span>Slides da disciplina</span></a></li>
+<li><a href="projeto.html#missao-2"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg><span>Missão 2: Chamado urgente</span></a></li>
+<li><a href="semana04-vlan.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>VLANs<span class="suave"></span></span></a></li>
+<li><a href="semana04-router.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Roteadores e roteamento<span class="suave"></span></span></a></li>
+<li><a href="semana5_04.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>NAT e acesso à internet por firewall<span class="suave"></span></span></a></li>
+<li><a href="https://docs.opnsense.org/" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Documentação do OPNsense<span class="suave"> (site externo)</span></span></a></li>
+<li><a href="https://www.wireguard.com/quickstart/" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/></svg><span>Guia rápido do WireGuard<span class="suave"> (site externo)</span></span></a></li>
 </ul>
-<nav class="navega" aria-label="Entre aulas"><a href="aula08.html">← Aula 8</a><a href="aula10.html">Aula 10 →</a></nav>
+<nav class="navega" aria-label="Entre páginas"><a class="botao ant" href="aula08.html">← Aula 8</a><select data-seguir aria-label="Seguir para" hidden><option value="">Seguir para…</option><option value="index.html">Apresentação</option><optgroup label="Rede física"><option value="parte1.html">Visão geral: Rede física</option><option value="aula01.html">Aula 1: Apresentação da disciplina e panorama: servidores locais, nuvem e ambiente híbrido</option><option value="aula02.html">Aula 2: Infraestrutura física do laboratório e documentação da topologia</option><option value="aula03.html">Aula 3: Hardware para servidores: rack, patch panel, keystone, nobreak e gerenciamento remoto</option><option value="aula04.html">Aula 4: Cabeamento estruturado em cobre e fibra óptica; alimentação por PoE</option><option value="aula05.html">Aula 5: Projeto, entrega 1 (E1): rede física montada, testada e documentada</option><option value="aula06.html">Aula 6: Revisão e recuperação contínua: cabeamento, fibra e rack</option></optgroup><optgroup label="Rede segura"><option value="parte2.html">Visão geral: Rede segura</option><option value="aula07.html">Aula 7: Wi-Fi seguro: WPA3, rede de convidados e limites do filtro de MAC</option><option value="aula08.html">Aula 8: Virtualização de servidores com Proxmox VE ou Hyper-V: VMs, redes virtuais e snapshots</option><option value="aula09.html">Aula 9: Firewall de código aberto: NAT, VLANs e VPN com WireGuard</option><option value="aula10.html">Aula 10: Projeto, entrega 2 (E2): rede segura com Wi-Fi, VLANs, firewall e VPN</option></optgroup><optgroup label="Servidores e serviços"><option value="parte3.html">Visão geral: Servidores e serviços</option><option value="aula11.html">Aula 11: Windows Server 2025: instalação e configuração segura inicial</option><option value="aula12.html">Aula 12: Active Directory: usuários, grupos, GPO, menor privilégio e identidade híbrida</option><option value="aula13.html">Aula 13: Serviços de rede: DNS e DHCP</option><option value="aula14.html">Aula 14: Servidor Linux: usuários, permissões, systemd e SSH com chaves</option><option value="aula15.html">Aula 15: Contêineres com Docker ou Podman: publicação de um serviço web</option><option value="aula16.html">Aula 16: Automação e continuidade: PowerShell, Ansible, backup 3-2-1 e monitoramento com Zabbix</option><option value="aula17.html">Aula 17: Projeto, entrega 3 (E3): servidores e serviços em funcionamento</option></optgroup><optgroup label="Recuperação e encerramento"><option value="parte4.html">Visão geral: Recuperação e encerramento</option><option value="aula18.html">Aula 18: Revisão e recuperação final: redes e administração de servidores</option><option value="aula19.html">Aula 19: Fechamento das médias e devolutiva individual</option><option value="aula20.html">Aula 20: Encerramento: portfólio do laboratório e caminhos de certificação</option></optgroup></select><a class="botao prox" href="aula10.html">Aula 10 →</a></nav>
 </main>
+<aside class="atalhos" aria-label="Atalhos">
+<h2>Atalhos</h2>
+<ul>
+<li><a href="#" data-slides hidden target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg>Abrir slides</a></li>
+<li><a href="cronograma.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v5M16 3v5"/></svg>Cronograma</a></li>
+<li><a href="projeto.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM12 18v-7M9 13.5l3-3 3 3"/></svg>Projeto e avaliação</a></li>
+<li><a href="projeto.html#missoes"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg>Missões</a></li>
+<li><a href="plano-2027-1.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg>Plano de ensino</a></li>
+<li><a href="index_2026-2.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7a1 1 0 0 1 1 1v14a2 2 0 0 0-2-2H4zM20 5h-7a1 1 0 0 0-1 1v14a2 2 0 0 1 2-2h6z"/></svg>Material de 2026/2</a></li>
+</ul>
+</aside>
+</div>
 <footer class="largura rodape">
 <p>Laboratório de Administração de Sistemas Operacionais de Redes. Fatec Ourinhos, Prof. Isaque Katahira.</p>
 </footer>
 <script src="cronograma.js"></script>
+<script src="navegacao.js"></script>
 </body>
 </html>
