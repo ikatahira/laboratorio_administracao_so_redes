@@ -1,0 +1,67 @@
+/* Estilo das páginas de 2027/1, com as cores e as fontes dos slides da disciplina. */
+@font-face{font-family:"Open Sans";font-weight:400;font-display:swap;src:url("fontes/open-sans-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Open Sans";font-weight:700;font-display:swap;src:url("fontes/open-sans-latin-700-normal.woff2") format("woff2")}
+:root{--painel:#26306b;--destaque:#4450d6;--fundo:#ffffff;--cartao:#f6f6f9;--texto:#222222;--suave:#55556a;--linha:#d5d8ea;--realce:#e3e6fa;--sobre:#ffffff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fundo);color:var(--texto);font:17px/1.6 "Open Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.largura{max-width:960px;margin:0 auto;padding-left:20px;padding-right:20px}
+a{color:var(--destaque);overflow-wrap:anywhere}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--destaque);outline-offset:2px}
+.topo{background:var(--painel);border-bottom:1px solid var(--linha)}
+.topo .largura{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:center;justify-content:space-between;padding-top:14px;padding-bottom:14px}
+.topo a{color:#fff;text-decoration:none}
+.marca{font-weight:700;font-size:1.1rem}.marca span{font-weight:400;opacity:.85}
+.topo nav{display:flex;flex-wrap:wrap;gap:4px 20px}
+.topo nav a{padding:4px 0;border-bottom:2px solid transparent}
+.topo nav a:hover,.topo nav a[aria-current]{border-color:#fff}
+main{padding-top:36px;padding-bottom:48px}
+h1,h2,h3,.marca,.peso{font-family:"Open Sans",system-ui,sans-serif}
+h1,h2{color:var(--destaque)}
+.slide h1{color:var(--texto)}
+h1{font-size:clamp(1.6rem,4.5vw,2.3rem);line-height:1.2;margin:0 0 12px;text-wrap:balance}
+h2{font-size:1.35rem;line-height:1.3;margin:40px 0 12px}
+h3{font-size:1.05rem;margin:24px 0 8px}
+p{margin:0 0 12px;max-width:70ch}
+li{margin-bottom:6px;max-width:70ch}
+.suave{color:var(--suave)}
+.datas{font-weight:600;margin-bottom:24px}
+.objetivo{font-size:1.15rem}
+.cartao{background:var(--cartao);border:1px solid var(--linha);padding:18px 20px}
+/* Os blocos abaixo repetem o desenho dos slides: texto à esquerda, painel colorido à direita. */
+.slide{display:grid;grid-template-columns:5fr 3fr;border:1px solid var(--linha);margin:0 0 20px;background:var(--fundo)}
+.slide>div{padding:28px}
+.slide .painel{background:var(--painel);color:#fff}
+.slide h1,.slide h3{margin-top:0}
+.slide h1::after{content:"";display:block;width:72px;height:4px;margin-top:20px;background:var(--destaque)}
+.slide h2{font-size:1rem;margin:24px 0 4px;color:var(--destaque)}
+.slide .painel h2{color:#fff}.slide .painel h2:first-child{margin-top:0}
+.slide .painel a{color:#fff}
+.slide p:last-child{margin-bottom:0}
+.slide h3{font-size:1.5rem}
+.olho{font-weight:700;font-size:.95rem;color:var(--destaque);margin-bottom:10px}
+.aviso{background:var(--realce);padding:14px 18px;margin:20px 0}
+.aviso p:last-child{margin:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:16px 0}
+.grade h3{margin:4px 0}.grade p{margin:0 0 6px}
+.grade .cartao{background:var(--painel);color:#fff;border:0}.grade .cartao .suave,.grade .cartao .peso{color:#fff}
+.peso{font-size:1.7rem;font-weight:700;line-height:1}
+.rolagem{overflow-x:auto;margin:12px 0 20px}
+table{border-collapse:collapse;width:100%;background:var(--cartao)}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border:1px solid var(--linha)}
+th{background:var(--realce);font-size:.92rem}
+td.num,td.data{white-space:nowrap;font-variant-numeric:tabular-nums}
+.modelo{min-width:640px}
+tr.entrega td{background:var(--realce)}
+tr.proxima td.num{box-shadow:inset 5px 0 0 var(--destaque)}
+.etiqueta{display:inline-block;font-size:.82rem;font-weight:700;padding:1px 8px;border-radius:4px;background:var(--destaque);color:var(--sobre)}
+pre{background:#14181f;color:#e8edf3;border-radius:8px;padding:16px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+:not(pre)>code{background:var(--realce);padding:1px 5px;border-radius:4px;font-size:.92em}
+.marcar{list-style:none;padding:0}.marcar label{display:flex;gap:10px;align-items:baseline;cursor:pointer}
+.navega{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:44px;padding-top:20px;border-top:1px solid var(--linha)}
+.botao{display:inline-block;background:var(--destaque);color:var(--sobre);font-weight:600;text-decoration:none;padding:9px 16px;border-radius:7px}
+.rodape{color:var(--suave);font-size:.92rem;padding-bottom:36px}
+[hidden]{display:none!important}
+@media(max-width:700px){.slide{grid-template-columns:1fr}.slide>div{padding:20px}}
+@media(max-width:560px){body{font-size:16px}th,td{padding:8px}}
+@media print{.topo nav,.navega,.rodape{display:none}body{background:#fff;color:#000}}
