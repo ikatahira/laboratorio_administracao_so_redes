@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 16 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 16 · 2027/1</p>
 <h1>Automação e continuidade: PowerShell, Ansible, backup 3-2-1 e monitoramento com Zabbix</h1>
-<p class="datas">Manhã: <span data-aula="16" data-turma="0">–</span> · Noite: <span data-aula="16" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Automatizar tarefas e planejar a continuidade dos serviços.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Cada grupo automatiza uma tarefa do projeto, agenda um backup, faz a restauração e cria um alerta; a IA generativa pode apoiar o script, desde que o grupo revise, teste e explique cada linha.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Script comentado, prova de restauração do backup e painel de monitoramento ativo.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="16" data-turma="0">–</span> · Noite: <span data-aula="16" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -26,9 +38,7 @@
 <li>Regra de backup 3-2-1, tipos completo, incremental e diferencial, RPO e RTO, cópia imutável contra ransomware e teste de restauração</li>
 <li>Monitoramento com Zabbix: agentes, itens, gatilhos, alertas e painéis</li>
 </ul>
-<h2>Atividade</h2>
-<p>Cada grupo automatiza uma tarefa do projeto, agenda um backup, faz a restauração e cria um alerta; a IA generativa pode apoiar o script, desde que o grupo revise, teste e explique cada linha.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Escolha uma tarefa repetitiva do projeto e automatize-a com PowerShell, Shell ou Ansible.</li>
 <li>Se usar IA generativa, revise, teste e saiba explicar cada linha do script.</li>
@@ -55,8 +65,6 @@
 <h3>Executar e testar</h3>
 <pre><code>ansible-playbook -i inventario.ini site.yml --check
 ansible-playbook -i inventario.ini site.yml</code></pre>
-<h2>O que registrar</h2>
-<p>Script comentado, prova de restauração do backup e painel de monitoramento ativo.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana10.html">Shell script</a></li>

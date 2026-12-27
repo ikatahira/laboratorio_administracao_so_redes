@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 13 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 13 · 2027/1</p>
 <h1>Serviços de rede: DNS e DHCP</h1>
-<p class="datas">Manhã: <span data-aula="13" data-turma="0">–</span> · Noite: <span data-aula="13" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Implantar e diagnosticar os serviços que sustentam a comunicação na rede.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Configuração dos dois serviços e solução de falhas provocadas, com nslookup, dig, ipconfig e Wireshark para acompanhar as trocas de mensagens.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Serviços respondendo aos clientes e ficha de diagnóstico com sintoma, causa e correção de cada falha.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="13" data-turma="0">–</span> · Noite: <span data-aula="13" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -26,9 +38,7 @@
 <li>DHCP: processo DORA, escopo, exclusões, reservas, tempo de concessão e opções de gateway e DNS</li>
 <li>Riscos: DHCP não autorizado e envenenamento de cache</li>
 </ul>
-<h2>Atividade</h2>
-<p>Configuração dos dois serviços e solução de falhas provocadas, com nslookup, dig, ipconfig e Wireshark para acompanhar as trocas de mensagens.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Confira a zona direta criada com o domínio e crie a zona reversa.</li>
 <li>Adicione um registro A e um CNAME para um serviço da empresa e teste os dois.</li>
@@ -45,8 +55,6 @@ Add-DnsServerResourceRecordA -Name "intranet" -ZoneName "empresa.internal" -IPv4
 # no cliente
 ipconfig /renew
 nslookup intranet.empresa.internal 192.168.10.10</code></pre>
-<h2>O que registrar</h2>
-<p>Serviços respondendo aos clientes e ficha de diagnóstico com sintoma, causa e correção de cada falha.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana16.html">DHCP e DNS no Windows</a></li>

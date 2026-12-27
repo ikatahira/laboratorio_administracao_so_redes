@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 15 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 15 · 2027/1</p>
 <h1>Contêineres com Docker ou Podman: publicação de um serviço web</h1>
-<p class="datas">Manhã: <span data-aula="15" data-turma="0">–</span> · Noite: <span data-aula="15" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Publicar um serviço web em contêiner e compreender a diferença em relação à máquina virtual.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Leitura e vídeo antes da aula; em dupla, criação de uma imagem com um site simples, uso de volume para manter os dados e publicação do serviço com Compose.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Serviço web acessível na rede do laboratório e arquivos de configuração versionados no Git.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="15" data-turma="0">–</span> · Noite: <span data-aula="15" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -29,9 +41,7 @@
 <li>Boas práticas: imagens oficiais e pequenas, usuário sem privilégios, segredos fora da imagem e atualização</li>
 <li>Proxy reverso e HTTPS</li>
 </ul>
-<h2>Atividade</h2>
-<p>Leitura e vídeo antes da aula; em dupla, criação de uma imagem com um site simples, uso de volume para manter os dados e publicação do serviço com Compose.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Antes da aula, estude o material indicado e anote a diferença entre imagem, contêiner e máquina virtual.</li>
 <li>Em dupla, crie a pasta <code>site</code> com uma página simples e o Dockerfile.</li>
@@ -57,8 +67,6 @@ COPY site/ /usr/share/nginx/html/</code></pre>
 docker compose ps
 docker compose logs web
 docker compose down</code></pre>
-<h2>O que registrar</h2>
-<p>Serviço web acessível na rede do laboratório e arquivos de configuração versionados no Git.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="https://docs.docker.com/" target="_blank" rel="noopener">Documentação do Docker</a> (site externo)</li>

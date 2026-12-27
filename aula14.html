@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 14 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 14 · 2027/1</p>
 <h1>Servidor Linux: usuários, permissões, systemd e SSH com chaves</h1>
-<p class="datas">Manhã: <span data-aula="14" data-turma="0">–</span> · Noite: <span data-aula="14" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Administrar um servidor Linux com acesso remoto seguro.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Roteiro guiado em máquina virtual: criar usuários por função, ajustar permissões, configurar o SSH com chaves e analisar os registros de acesso.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Servidor acessível somente por chave, com permissões testadas e comandos comentados no repositório da equipe.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="14" data-turma="0">–</span> · Noite: <span data-aula="14" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -30,9 +42,7 @@
 <li>SSH: par de chaves, desativação do login de root e por senha</li>
 <li>Firewall com ufw ou nftables e bloqueio de tentativas com Fail2ban</li>
 </ul>
-<h2>Atividade</h2>
-<p>Roteiro guiado em máquina virtual: criar usuários por função, ajustar permissões, configurar o SSH com chaves e analisar os registros de acesso.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Crie um usuário para cada função e dê acesso ao <code>sudo</code> só a quem administra o servidor.</li>
 <li>Crie um diretório de trabalho, defina dono e grupo e teste as permissões com dois usuários diferentes.</li>
@@ -52,8 +62,6 @@ PasswordAuthentication no
 sudo sshd -t &amp;&amp; sudo systemctl reload ssh
 sudo ufw allow OpenSSH &amp;&amp; sudo ufw enable
 sudo journalctl -u ssh --since today</code></pre>
-<h2>O que registrar</h2>
-<p>Servidor acessível somente por chave, com permissões testadas e comandos comentados no repositório da equipe.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana06_01.html">Primeiros passos: usuários no Linux</a></li>

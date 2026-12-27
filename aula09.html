@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 9 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 09 · 2027/1</p>
 <h1>Firewall de código aberto: NAT, VLANs e VPN com WireGuard</h1>
-<p class="datas">Manhã: <span data-aula="9" data-turma="0">–</span> · Noite: <span data-aula="9" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Segmentar a rede e controlar o tráfego com um firewall de código aberto.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Instalação do OPNsense ou pfSense em máquina virtual, criação de VLANs e regras entre elas e configuração de um acesso remoto por WireGuard, aplicados ao projeto da equipe.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Tabela de regras justificada, teste de acesso permitido e bloqueado e VPN conectada.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="9" data-turma="0">–</span> · Noite: <span data-aula="9" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-2">Missão 2: Chamado urgente</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -29,9 +41,7 @@
 <li>VPN: conceito, chaves públicas e privadas no WireGuard</li>
 <li>Registro de eventos (logs)</li>
 </ul>
-<h2>Atividade</h2>
-<p>Instalação do OPNsense ou pfSense em máquina virtual, criação de VLANs e regras entre elas e configuração de um acesso remoto por WireGuard, aplicados ao projeto da equipe.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Instale o OPNsense ou o pfSense em máquina virtual com pelo menos duas interfaces, WAN e LAN.</li>
 <li>Crie as VLANs de administração, usuários e convidados e defina o endereço de cada rede.</li>
@@ -48,8 +58,6 @@ Address = 10.10.10.2/32
 PublicKey = CHAVE_PUBLICA_DO_SERVIDOR
 Endpoint = ENDERECO_DO_FIREWALL:51820
 AllowedIPs = 10.10.10.0/24, 192.168.10.0/24</code></pre>
-<h2>O que registrar</h2>
-<p>Tabela de regras justificada, teste de acesso permitido e bloqueado e VPN conectada.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana04-vlan.html">VLANs</a></li>

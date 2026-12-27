@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 11 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 11 · 2027/1</p>
 <h1>Windows Server 2025: instalação e configuração segura inicial</h1>
-<p class="datas">Manhã: <span data-aula="11" data-turma="0">–</span> · Noite: <span data-aula="11" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Instalar o Windows Server 2025 e aplicar uma configuração inicial segura.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Instalação em máquina virtual, configuração por interface e por PowerShell e aplicação do checklist de segurança, com comparação do servidor antes e depois.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Servidor pronto para receber serviços, checklist preenchido e snapshot identificado.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="11" data-turma="0">–</span> · Noite: <span data-aula="11" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <div class="aviso"><p><strong>Começa a missão 3: O servidor caiu.</strong> Recuperar um serviço perdido seguindo o manual de operação da própria equipe. <a href="projeto.html#missoes">Ver as missões</a></p></div>
 <h2>Conteúdo</h2>
@@ -29,9 +41,7 @@
 <li>Server Manager, Windows Admin Center e PowerShell</li>
 <li>Redução da superfície de ataque: serviços desnecessários, Microsoft Defender, firewall local, contas administrativas e linhas de base de segurança</li>
 </ul>
-<h2>Atividade</h2>
-<p>Instalação em máquina virtual, configuração por interface e por PowerShell e aplicação do checklist de segurança, com comparação do servidor antes e depois.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Consulte os requisitos na documentação oficial e crie a máquina virtual do servidor.</li>
 <li>Instale o Windows Server 2025 com Desktop Experience e registre a edição escolhida.</li>
@@ -47,8 +57,6 @@ Set-TimeZone -Id "E. South America Standard Time"
 Get-NetFirewallProfile | Select-Object Name, Enabled
 Get-MpComputerStatus | Select-Object RealTimeProtectionEnabled
 Rename-Computer -NewName "SRV01" -Restart</code></pre>
-<h2>O que registrar</h2>
-<p>Servidor pronto para receber serviços, checklist preenchido e snapshot identificado.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana12.html">Instalação do Windows Server</a></li>

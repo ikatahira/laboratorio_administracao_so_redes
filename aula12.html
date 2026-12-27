@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 12 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 12 · 2027/1</p>
 <h1>Active Directory: usuários, grupos, GPO, menor privilégio e identidade híbrida</h1>
-<p class="datas">Manhã: <span data-aula="12" data-turma="0">–</span> · Noite: <span data-aula="12" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Organizar identidades e acessos de uma empresa com o Active Directory.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Estudo de caso de uma empresa fictícia: criar o domínio, a estrutura de setores, os usuários e grupos, aplicar GPOs e validar em uma estação cliente.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Estrutura do domínio documentada e teste que mostra o acesso permitido e o negado por setor.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="12" data-turma="0">–</span> · Noite: <span data-aula="12" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-3">Missão 3: O servidor caiu</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <h2>Conteúdo</h2>
 <ul>
@@ -30,9 +42,7 @@
 <li>Princípio do menor privilégio</li>
 <li>Identidade híbrida com Microsoft Entra ID e autenticação multifator</li>
 </ul>
-<h2>Atividade</h2>
-<p>Estudo de caso de uma empresa fictícia: criar o domínio, a estrutura de setores, os usuários e grupos, aplicar GPOs e validar em uma estação cliente.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Leia o caso da empresa fictícia e desenhe os setores, as pessoas e os acessos de cada um.</li>
 <li>Instale o Active Directory e promova o servidor a controlador de domínio.</li>
@@ -49,8 +59,6 @@ New-ADGroup -Name "GG_Financeiro" -GroupScope Global -Path "OU=Financeiro,DC=emp
 # na estação cliente
 gpupdate /force
 gpresult /r</code></pre>
-<h2>O que registrar</h2>
-<p>Estrutura do domínio documentada e teste que mostra o acesso permitido e o negado por setor.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana13.html">Active Directory</a></li>

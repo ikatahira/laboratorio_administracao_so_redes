@@ -14,10 +14,22 @@
 </div>
 </header>
 <main class="largura">
-<p class="suave">Aula 2 de 20</p>
+<section class="slide">
+<div>
+<p class="olho">AULA 02 · 2027/1</p>
 <h1>Infraestrutura física do laboratório e documentação da topologia</h1>
-<p class="datas">Manhã: <span data-aula="2" data-turma="0">–</span> · Noite: <span data-aula="2" data-turma="1">–</span></p>
+<h2>Objetivo</h2>
 <p class="objetivo">Reconhecer os componentes físicos do laboratório e documentar a rede de forma padronizada.</p>
+</div>
+<div class="painel">
+<h2>Atividade</h2>
+<p>Levantamento em equipe dos equipamentos e conexões do laboratório, desenho do diagrama em ferramenta livre, como o draw.io, e publicação no repositório da equipe.</p>
+<h2>Evidência de aprendizagem</h2>
+<p>Inventário e diagrama físico e lógico, com versão registrada no Git e revisão feita por outra equipe.</p>
+</div>
+</section>
+<p class="datas">Manhã: <span data-aula="2" data-turma="0">–</span> · Noite: <span data-aula="2" data-turma="1">–</span></p>
+<p class="suave"><a href="projeto.html#missao-1">Missão 1: A empresa abre as portas</a></p>
 <p><a class="botao" data-slides hidden href="#" target="_blank" rel="noopener">Abrir slides</a></p>
 <div class="aviso"><p><strong>Começa a missão 1: A empresa abre as portas.</strong> Deixar a rede física pronta para o primeiro dia de trabalho. Na demonstração, outra equipe usa só a documentação de vocês para achar um ponto de rede e testá-lo. <a href="projeto.html#missoes">Ver as missões</a></p></div>
 <h2>Conteúdo</h2>
@@ -29,9 +41,7 @@
 <li>Inventário de ativos</li>
 <li>Diagramas de rede e controle de versão com Git (repositório, commit e histórico)</li>
 </ul>
-<h2>Atividade</h2>
-<p>Levantamento em equipe dos equipamentos e conexões do laboratório, desenho do diagrama em ferramenta livre, como o draw.io, e publicação no repositório da equipe.</p>
-<h3>Passo a passo</h3>
+<h2>Passo a passo da atividade</h2>
 <ol>
 <li>Percorra o laboratório e registre cada equipamento: tipo, marca, modelo, portas, local e etiqueta.</li>
 <li>Desenhe a topologia física (onde cada cabo chega) e depois a topologia lógica (redes, endereços e gateway).</li>
@@ -44,8 +54,6 @@
 git add inventario.csv diagrama.drawio
 git commit -m "Adiciona inventário e diagrama do laboratório"
 git push</code></pre>
-<h2>O que registrar</h2>
-<p>Inventário e diagrama físico e lógico, com versão registrada no Git e revisão feita por outra equipe.</p>
 <h2>Material de apoio</h2>
 <ul>
 <li><a href="semana04.html">Switches, roteadores e access points</a></li>
