@@ -8,6 +8,9 @@
   if (!dados) return;
   const chave = "pratica-" + location.pathname.replace(/[^/]*$/, "") + aula;
 
+  // No celular, o dedo também rola a página: muda o jeito de arrastar e a instrução.
+  const toque = matchMedia("(pointer: coarse)").matches;
+
   function el(tag, classe, texto) {
     const e = document.createElement(tag);
     if (classe) e.className = classe;
@@ -33,10 +36,29 @@
   // O progresso fica só neste navegador. Nada é enviado.
   let feitas = [];
   try { feitas = JSON.parse(localStorage.getItem(chave)) || []; } catch (e) { /* sem armazenamento */ }
-  const placar = el("p", "placar");
+  const placar = el("div", "placar");
+  const placarTexto = el("p");
+  const barra = el("progress");
+  barra.max = dados.atividades.length;
+  barra.setAttribute("aria-hidden", "true");
+  placar.append(placarTexto, barra);
+  const fim = el("div", "fim");
+  fim.hidden = true;
+  fim.setAttribute("role", "status");
   function atualizarPlacar() {
+    const total = dados.atividades.length;
     const n = dados.atividades.filter(function (a) { return feitas.includes(a.id); }).length;
-    placar.textContent = n + " de " + dados.atividades.length + " atividades concluídas neste aparelho. Não vale nota.";
+    placarTexto.textContent = n + " de " + total + " atividades concluídas neste aparelho. Não vale nota.";
+    barra.value = n;
+    fim.hidden = n < total;
+    if (fim.hidden || fim.firstChild) return;
+    fim.append(el("p", "", "Você concluiu as atividades desta aula."));
+    const seguinte = document.querySelector(".navega .prox");
+    if (seguinte) {
+      const a = el("a", "botao", seguinte.textContent);
+      a.href = seguinte.href;
+      fim.append(a);
+    }
   }
   function concluir(id, selo) {
     if (!feitas.includes(id)) feitas.push(id);
@@ -92,6 +114,8 @@
     const zerar = el("button", "botao claro", "Recomeçar");
     const mostrar = el("button", "botao claro", "Ver resposta");
     mostrar.hidden = true;
+    const corrigir = el("button", "botao claro", "Tentar só as erradas");
+    corrigir.hidden = true;
     const retorno = el("div", "retorno");
     retorno.setAttribute("role", "status");
     let tentativas = 0;
@@ -106,20 +130,27 @@
       const r = acoes.verificar();
       if (r.certas === r.total) {
         dizer("Tudo certo!", "bom");
-        mostrar.hidden = true;
+        mostrar.hidden = corrigir.hidden = true;
         concluir(a.id, selo);
         return;
       }
       if (r.respondidas) tentativas++;
       if (tentativas >= 2) mostrar.hidden = false;
-      const faltam = r.total - r.respondidas;
+      corrigir.hidden = r.respondidas === r.certas;
+      const faltam = Math.max(0, r.total - r.respondidas);
       dizer(r.certas + " de " + r.total + " certas. " +
         (r.respondidas > r.certas ? "Revise as marcadas com ✗. " : "") +
         (faltam ? "Falta responder " + faltam + "." : ""), "rever");
     });
+    corrigir.addEventListener("click", function () {
+      acoes.tirarErradas();
+      dizer("As certas ficaram no lugar. Responda de novo só as que faltam.", "");
+      corrigir.hidden = true;
+      ver.focus({ preventScroll: true });
+    });
     zerar.addEventListener("click", function () {
       tentativas = 0;
-      mostrar.hidden = true;
+      mostrar.hidden = corrigir.hidden = true;
       acoes.zerar();
       dizer("");
     });
@@ -127,10 +158,17 @@
       acoes.resolver();
       dizer("Esta é a resposta. Recomece para praticar de novo.", "");
       if (a.explicacao) retorno.append(el("p", "", a.explicacao));
-      mostrar.hidden = true;
+      mostrar.hidden = corrigir.hidden = true;
     });
-    pe.append(ver, zerar, mostrar);
-    return { pe: pe, retorno: retorno, limpar: function () { dizer(""); } };
+    pe.append(ver, corrigir, zerar, mostrar);
+    return {
+      pe: pe,
+      retorno: retorno,
+      limpar: function () {
+        dizer("");
+        corrigir.hidden = true;
+      }
+    };
   }
 
   // Marca um item como certo ou errado, também em texto para leitores de tela.
@@ -157,12 +195,47 @@
     let escolhida = null;
     let ignorarClique = false;
 
+    // No celular, os destinos com nome aparecem em uma barra no pé da tela.
+    const destinos = el("div", "destinos");
+    destinos.hidden = true;
+    destinos.setAttribute("role", "group");
+    destinos.setAttribute("aria-label", "Escolha o lugar da peça");
+    if (toque && alvos.every(function (t) { return t.nome; })) {
+      const topo = el("div", "destinos-topo");
+      const nome = el("strong");
+      const fechar = el("button", "", "Cancelar");
+      fechar.addEventListener("click", function () { escolher(null); });
+      topo.append(nome, fechar);
+      const opcoes = el("div", "destinos-opcoes");
+      alvos.forEach(function (t) {
+        const b = el("button", "", t.nome);
+        t.atalho = b;
+        b.addEventListener("click", function () {
+          mover(escolhida, t);
+          const proxima = banco.querySelector(".peca");
+          if (proxima) proxima.focus({ preventScroll: true });
+          else alvos[0].e.scrollIntoView({ block: "center" });
+        });
+        opcoes.append(b);
+      });
+      destinos.append(topo, opcoes);
+      caixa.append(destinos);
+    }
+
     function escolher(p) {
       if (escolhida) escolhida.setAttribute("aria-pressed", "false");
       escolhida = p;
       if (p) p.setAttribute("aria-pressed", "true");
       caixa.classList.toggle("escolhendo", !!p);
       devolver.hidden = !p || p.parentNode === banco;
+      destinos.hidden = !p || !destinos.firstChild;
+      if (destinos.hidden) return;
+      destinos.querySelector("strong").textContent = p.dataset.valor;
+      alvos.forEach(function (t) {
+        const n = t.lugar.querySelectorAll(".peca").length;
+        t.atalho.textContent = t.nome + (n ? (t.unico ? " ✎" : " (" + n + ")") : "");
+        t.atalho.setAttribute("aria-label", "Colocar em " + t.nome + (n && t.unico ? ", já ocupada" : ""));
+      });
     }
     function ajustar() {
       alvos.forEach(function (t) {
@@ -204,6 +277,9 @@
       let inicio = null;
       let copia = null;
       let sobre = null;
+      // Com o dedo, a peça só se solta depois de um instante. Antes disso, o gesto rola a página.
+      let espera = 0;
+      let solta = false;
       function destino(x, y) {
         const no = document.elementFromPoint(x, y);
         if (!no) return null;
@@ -213,7 +289,9 @@
       function limpar() {
         if (copia) copia.remove();
         if (sobre) sobre.classList.remove("sobre");
-        p.classList.remove("saindo");
+        p.classList.remove("saindo", "solta");
+        clearTimeout(espera);
+        solta = false;
         inicio = copia = sobre = null;
       }
       p.addEventListener("pointerdown", function (ev) {
@@ -221,12 +299,27 @@
         if (ev.button || !ev.isPrimary) return;
         const r = p.getBoundingClientRect();
         inicio = { x: ev.clientX, y: ev.clientY, dx: ev.clientX - r.left, dy: ev.clientY - r.top, w: r.width };
-        p.setPointerCapture(ev.pointerId);
+        if (ev.pointerType !== "touch") {
+          solta = true;
+          p.setPointerCapture(ev.pointerId);
+          return;
+        }
+        espera = setTimeout(function () {
+          solta = true;
+          p.classList.add("solta");
+        }, 220);
+      });
+      p.addEventListener("touchmove", function (ev) {
+        if (solta && ev.cancelable) ev.preventDefault();
+      }, { passive: false });
+      p.addEventListener("contextmenu", function (ev) {
+        if (inicio && toque) ev.preventDefault();
       });
       p.addEventListener("pointermove", function (ev) {
         if (!inicio) return;
         if (!copia) {
           if (Math.hypot(ev.clientX - inicio.x, ev.clientY - inicio.y) < 6) return;
+          if (!solta) return limpar();
           escolher(null);
           copia = p.cloneNode(true);
           copia.classList.add("copia");
@@ -249,9 +342,17 @@
       });
       p.addEventListener("pointerup", function (ev) {
         const arrastou = !!copia;
+        const segurou = solta && ev.pointerType === "touch";
         const d = arrastou && destino(ev.clientX, ev.clientY);
         limpar();
-        if (!arrastou) return;
+        if (!arrastou) {
+          // Nem todo navegador envia o clique depois de um toque longo.
+          if (segurou) {
+            ignorarClique = true;
+            escolher(p);
+          }
+          return;
+        }
         ignorarClique = true;
         if (d) mover(p, d === banco ? null : alvoDe(d));
       });
@@ -313,6 +414,9 @@
         });
         return { certas: certas, respondidas: respondidas, total: alvos.reduce(function (s, t) { return s + t.aceita.length; }, 0) };
       },
+      tirarErradas: function () {
+        botoes.forEach(function (p) { if (p.classList.contains("errado")) por(p, null); });
+      },
       resolver: function () {
         zerar();
         alvos.forEach(function (t) {
@@ -336,7 +440,7 @@
         b.setAttribute("aria-label", "Colocar na posição " + (n + 1));
         li.append(b);
         lista.append(li);
-        return { e: li, lugar: li, unico: true, aceita: [i.texto] };
+        return { e: li, lugar: li, unico: true, nome: String(n + 1), aceita: [i.texto] };
       });
       const m = arrastar(caixa, itens, alvos, mudou);
       caixa.append(m.banco, m.devolver, lista);
@@ -356,7 +460,7 @@
         d.append(b, lugar);
         grade.append(d);
         g.itens.forEach(function (t) { pecas.push({ texto: t }); });
-        return { e: d, lugar: lugar, unico: false, aceita: g.itens };
+        return { e: d, lugar: lugar, unico: false, nome: g.nome, aceita: g.itens };
       });
       const m = arrastar(caixa, pecas, alvos, mudou);
       caixa.append(m.banco, m.devolver, grade);
@@ -438,6 +542,13 @@
         zerar: function () {
           campos.forEach(function (x) { x.i.value = ""; marcar(x.linha, null); });
         },
+        tirarErradas: function () {
+          campos.forEach(function (x) {
+            if (!x.linha.classList.contains("errado")) return;
+            x.i.value = "";
+            marcar(x.linha, null);
+          });
+        },
         resolver: function () {
           campos.forEach(function (x) {
             x.i.value = x.c.resposta.toLocaleString("pt-BR");
@@ -497,6 +608,14 @@
             b.opcoes.forEach(function (o) { o.r.checked = false; });
           });
         },
+        tirarErradas: function () {
+          blocos.forEach(function (b) {
+            const x = b.opcoes.find(function (o) { return o.l.classList.contains("errado"); });
+            if (!x) return;
+            x.r.checked = false;
+            b.limpar();
+          });
+        },
         resolver: function () {
           blocos.forEach(function (b) {
             b.limpar();
@@ -522,7 +641,9 @@
     topo.append(titulo, selo);
     s.append(topo, el("p", "enunciado", a.enunciado));
     if (a.tipo !== "calcular" && a.tipo !== "escolher") {
-      s.append(el("p", "como", "Arraste as peças, ou toque em uma peça e depois no lugar dela."));
+      s.append(el("p", "como", toque
+        ? "Toque em uma peça e depois no lugar dela. Para arrastar, segure a peça por um instante."
+        : "Arraste as peças, ou clique em uma peça e depois no lugar dela."));
     }
     const caixa = el("div", "caixa");
     let r = null;
@@ -531,6 +652,7 @@
     s.append(caixa, r.pe, r.retorno);
     raiz.append(s);
   });
+  raiz.append(fim);
   atualizarPlacar();
   // As atividades entram depois da página: refaz o salto para #pratique.
   if (location.hash === "#pratique") document.getElementById("pratique").scrollIntoView();

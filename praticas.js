@@ -52,7 +52,7 @@ const PRATICAS = {
           },
           {
             texto: "Qual destas tarefas é do administrador de sistemas?",
-            opcoes: ["Definir o preço dos produtos", "Manter serviços disponíveis e seguros", "Escrever as campanhas da empresa"],
+            opcoes: ["Decidir quais produtos a empresa vai vender", "Manter serviços disponíveis e seguros", "Escrever as campanhas da empresa"],
             certa: "Manter serviços disponíveis e seguros",
             porque: "Ele também cuida de contas, backup, atualizações e documentação."
           },
@@ -153,13 +153,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "O servidor travou de madrugada e não responde à rede. O que permite reiniciá-lo de casa?",
-            opcoes: ["O gerenciamento fora de banda (iDRAC, iLO ou IPMI)", "A memória ECC", "O patch panel"],
+            opcoes: ["O gerenciamento fora de banda (iDRAC, iLO ou IPMI)", "A memória ECC", "O patch panel, que religa as portas da rede do servidor"],
             certa: "O gerenciamento fora de banda (iDRAC, iLO ou IPMI)",
             porque: "Ele funciona em uma porta própria, mesmo com o sistema operacional parado."
           },
           {
             texto: "Para que serve a memória ECC?",
-            opcoes: ["Detectar e corrigir erros de memória", "Aumentar o espaço em disco", "Dobrar a velocidade da rede"],
+            opcoes: ["Detectar e corrigir erros de memória", "Aumentar o espaço em disco", "Guardar uma cópia da memória em caso de queda de energia"],
             certa: "Detectar e corrigir erros de memória",
             porque: "Ela evita travamentos e dados corrompidos em máquinas que ficam ligadas o tempo todo."
           }
@@ -223,7 +223,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "No teste de continuidade, todos os pinos acendem, menos o 2. Qual é a causa mais provável?",
-            opcoes: ["O fio do pino 2 não fez contato em uma das pontas", "O cabo passou de 100 metros", "As duas pontas usam o mesmo padrão"],
+            opcoes: ["O fio do pino 2 não fez contato em uma das pontas", "O cabo passou de 100 metros e perdeu o sinal só nesse fio", "As duas pontas usam o mesmo padrão"],
             certa: "O fio do pino 2 não fez contato em uma das pontas",
             porque: "Um único pino apagado indica circuito aberto. Descubra qual ponta falhou antes de refazer."
           },
@@ -285,7 +285,7 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "O computador recebeu o endereço 169.254.18.7. O que isso sugere?",
-            opcoes: ["Ele não recebeu resposta do servidor DHCP", "O DNS está lento", "O cabo é de fibra"],
+            opcoes: ["Ele não recebeu resposta do servidor DHCP", "O servidor DNS demorou para responder ao nome", "O cabo é de fibra"],
             certa: "Ele não recebeu resposta do servidor DHCP",
             porque: "Endereços 169.254.x.x são escolhidos pelo próprio computador quando falta o DHCP."
           },
@@ -350,7 +350,7 @@ const PRATICAS = {
           {
             texto: "Como provar que a rede de convidados está isolada?",
             opcoes: [
-              "Conferir se o nome da rede é diferente",
+              "Conferir se o nome e a senha dela são diferentes dos usados na rede interna",
               "Medir a velocidade da internet",
               "Tentar alcançar um aparelho interno a partir dela e ver a tentativa falhar"
             ],
@@ -362,7 +362,7 @@ const PRATICAS = {
             opcoes: [
               "Usar o modo de transição WPA2/WPA3 enquanto ele for necessário",
               "Deixar a rede aberta",
-              "Voltar para o WEP"
+              "Voltar toda a rede para o WEP, que funciona em aparelhos antigos"
             ],
             certa: "Usar o modo de transição WPA2/WPA3 enquanto ele for necessário",
             porque: "O modo de transição atende aparelhos antigos, mas reduz a proteção. Planeje a troca."
@@ -426,7 +426,7 @@ const PRATICAS = {
             opcoes: [
               "Porque ele depende do mesmo armazenamento da VM",
               "Porque ele só guarda o nome da VM",
-              "Porque ele apaga a VM original"
+              "Porque ele guarda só a configuração, e não os dados da VM"
             ],
             certa: "Porque ele depende do mesmo armazenamento da VM",
             porque: "Se o disco falhar, a VM e o snapshot se perdem juntos."
@@ -496,7 +496,7 @@ const PRATICAS = {
             opcoes: [
               "Ela precisa de uma regra de entrada separada",
               "Ela é aceita, porque pertence a uma conexão conhecida",
-              "Ela é sempre bloqueada"
+              "Ela é bloqueada, porque toda entrada vem de uma rede externa"
             ],
             certa: "Ela é aceita, porque pertence a uma conexão conhecida",
             porque: "O firewall guarda o estado das conexões abertas."
@@ -576,7 +576,7 @@ const PRATICAS = {
             opcoes: [
               "Para que os clientes o encontrem sempre no mesmo endereço",
               "Para a internet ficar mais rápida",
-              "Para dispensar a senha"
+              "Para que o servidor DHCP não precise guardar nenhum registro"
             ],
             certa: "Para que os clientes o encontrem sempre no mesmo endereço",
             porque: "Se o endereço do servidor de DNS mudasse, a rede pararia de resolver nomes."
@@ -642,7 +642,7 @@ const PRATICAS = {
           {
             texto: "O que o Microsoft Entra ID acrescenta em um ambiente híbrido?",
             opcoes: [
-              "Um disco maior no servidor",
+              "Um segundo controlador de domínio dentro da empresa",
               "A mesma identidade para serviços locais e na nuvem",
               "Um cabo entre as filiais"
             ],
@@ -709,7 +709,7 @@ const PRATICAS = {
           },
           {
             texto: "Você corrigiu um registro, mas o cliente ainda recebe o endereço antigo. O que fazer?",
-            opcoes: ["Limpar o cache de DNS do cliente", "Trocar o cabo", "Formatar o servidor"],
+            opcoes: ["Limpar o cache de DNS do cliente", "Mudar a faixa de endereços do DHCP", "Formatar o servidor"],
             certa: "Limpar o cache de DNS do cliente",
             porque: "No Windows, use ipconfig /flushdns."
           }
@@ -776,7 +776,7 @@ const PRATICAS = {
             texto: "O que o Fail2ban faz?",
             opcoes: [
               "Recupera arquivos apagados",
-              "Aumenta o limite de usuários",
+              "Pede uma segunda senha depois da primeira tentativa errada",
               "Bloqueia endereços depois de várias tentativas com erro"
             ],
             certa: "Bloqueia endereços depois de várias tentativas com erro",
@@ -836,13 +836,13 @@ const PRATICAS = {
         perguntas: [
           {
             texto: "Onde colocar a senha do banco de dados?",
-            opcoes: ["Escrita no Dockerfile", "Em um comentário no Git", "Fora da imagem, em variável ou segredo"],
+            opcoes: ["Escrita no Dockerfile", "No Git, desde que o repositório seja privado", "Fora da imagem, em variável ou segredo"],
             certa: "Fora da imagem, em variável ou segredo",
             porque: "Quem baixa a imagem ou o repositório consegue ler o que está dentro."
           },
           {
             texto: "Você editou um arquivo dentro do contêiner e o recriou. O que acontece com a mudança?",
-            opcoes: ["Ela é salva na imagem", "Ela vai para o Git", "Ela se perde, porque não estava em um volume"],
+            opcoes: ["Ela é salva na imagem", "Ela continua lá, porque a imagem é atualizada junto", "Ela se perde, porque não estava em um volume"],
             certa: "Ela se perde, porque não estava em um volume",
             porque: "O que precisa permanecer deve ficar em volume ou na imagem."
           }
