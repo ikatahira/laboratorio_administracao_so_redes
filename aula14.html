@@ -6,6 +6,7 @@
 <title>Aula 14: Servidor Linux: usuários, permissões, systemd e SSH com chaves | ISO103 2027/1</title>
 <link rel="stylesheet" href="estilo-2027.css">
 <link rel="stylesheet" href="pratica.css">
+<link rel="stylesheet" href="simulador.css">
 </head>
 <body>
 <header class="topo">
@@ -74,11 +75,14 @@ PasswordAuthentication no
 sudo sshd -t &amp;&amp; sudo systemctl reload ssh
 sudo ufw allow OpenSSH &amp;&amp; sudo ufw enable
 sudo journalctl -u ssh --since today</code></pre>
+<h2 id="simule">Simulador: permissões do Linux</h2>
+<div data-simulador="permissoes"><noscript><p>Ative o JavaScript do navegador para usar o simulador.</p></noscript></div>
 <h2 id="pratique">Pratique</h2>
 <div data-pratica="14"><noscript><p>Ative o JavaScript do navegador para fazer as atividades.</p></noscript></div>
 <h2>Atividades e materiais</h2>
 <ul class="itens">
 <li><a data-slides="14" hidden href="#" target="_blank" rel="noopener"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3zM12 16v4M8 20h8"/></svg><span>Slides da aula 14</span></a></li>
+<li><a href="#simule"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10M16 5v4M8 15v4"/></svg><span>Simulador: permissões do Linux</span></a></li>
 <li><a href="#pratique"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l12 8-12 8z"/></svg><span>Pratique: atividades interativas</span></a></li>
 <li><a href="projeto.html#missao-3"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 21V4h12l-3 4 3 4H6"/></svg><span>Missão 3: O servidor caiu</span></a></li>
 <li><a href="semana06_01.html"><svg class="icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6"/></svg><span>Primeiros passos: usuários no Linux<span class="suave"></span></span></a></li>
@@ -109,5 +113,7 @@ sudo journalctl -u ssh --since today</code></pre>
 <script src="navegacao.js"></script>
 <script src="praticas.js"></script>
 <script src="pratica.js"></script>
+<script src="simulador.js"></script>
+<script src="simuladores.js"></script>
 </body>
 </html>
