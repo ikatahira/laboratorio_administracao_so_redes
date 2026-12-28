@@ -50,9 +50,16 @@
 .sim-barra{height:26px;background:var(--suave)}
 .sim-barras>div:last-child .sim-barra{background:var(--errado)}
 .sim-barras.lucro>div:last-child .sim-barra{background:var(--certo)}
-.sim-tela{display:block;width:100%;aspect-ratio:16/5;border:1px solid var(--linha);touch-action:manipulation}
+.sim-tela{display:block;width:100%;border:1px solid var(--linha);touch-action:manipulation}
 [data-simulador] .sim-pular{display:block;width:100%;min-height:64px;margin:10px 0 14px;font-size:1.15rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .sim-tabela{width:100%;border-collapse:collapse;background:#fff}
 .sim-tabela th,.sim-tabela td{padding:8px 10px;border:1px solid var(--linha);text-align:left}
+.sim-acoes{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 14px}
+.sim-tela+*{margin-top:12px}
+.sim-barras.sim-cenarios>div .sim-barra{background:var(--errado)}
+.sim-barras.sim-cenarios>.cobre .sim-barra{background:var(--certo)}
+@media(min-width:561px){.sim-dados:has(>:nth-child(6)){grid-template-columns:repeat(3,1fr)}}
+.sim-codigo{font-size:1.15rem;white-space:pre-line}
+.sim-numero{width:130px;min-height:44px;padding:6px 10px;border:1px solid var(--suave);border-radius:7px;background:#fff;color:var(--texto);font:inherit}
 @media(max-width:560px){[data-simulador]{padding:16px 14px}.sim-fixo{position:sticky;top:0;z-index:5;margin:0 -14px 16px;padding:10px 14px;border-bottom:1px solid var(--linha);background:var(--cartao);box-shadow:0 4px 10px #0001}.sim-fixo .sim-dados{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-fixo .sim-dados div{padding:6px 8px;line-height:1.3}.sim-fixo .sim-barras>div{grid-template-columns:92px minmax(0,1fr) 92px;margin-bottom:2px;font-size:.88rem}.sim-fixo .sim-barra{height:16px}.sim-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sim-opcoes label{margin:0}.sim-dados{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{[data-simulador]{display:none}}
