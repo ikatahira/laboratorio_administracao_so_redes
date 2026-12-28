@@ -1,0 +1,58 @@
+/* Simuladores: usam as cores da disciplina definidas em estilo-2027.css. */
+[data-simulador]{--certo:#17693a;--errado:#b3261e;border:1px solid var(--linha);background:var(--cartao);padding:20px 22px;margin:0 0 20px}
+[data-simulador] h3{margin:22px 0 8px;font-size:1.05rem}
+[data-simulador] ul,[data-simulador] ol{list-style:none;margin:0 0 14px;padding:0}
+[data-simulador] li{max-width:none}
+.sim-desafios{padding:14px 16px;margin-bottom:18px;background:var(--realce)}
+[data-simulador] .sim-desafios h3{margin-top:0}
+.sim-desafios ul:last-of-type{margin-bottom:0}
+.sim-desafios li{display:flex;gap:10px}
+.sim-marca{flex:none;width:1.1em;font-weight:700}
+.sim-desafios .feito .sim-marca{color:var(--certo)}
+.sim-fim{margin:12px 0 0;padding:12px 14px;border:1px solid var(--certo);background:#fff}
+.sim-painel{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:0 0 16px}
+.sim-livre{border:0;padding:0;min-width:0}
+.sim-opcoes{border:0;margin:0;padding:0;min-width:0}
+.sim-opcoes legend{padding:0;margin-bottom:6px;font-weight:700}
+.sim-opcoes label{display:flex;gap:10px;align-items:center;min-height:44px;margin-bottom:6px;padding:8px 12px;border:1px solid var(--linha);border-radius:7px;background:#fff;line-height:1.35;cursor:pointer}
+.sim-opcoes label:has(input:checked){border-color:var(--destaque);box-shadow:inset 0 0 0 1px var(--destaque)}
+.sim-opcoes input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--destaque)}
+.sim-livre:disabled label{opacity:.55;cursor:default}
+.sim-nova{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;margin-bottom:14px}
+.sim-campo{flex:1 1 170px}
+.sim-campo span{display:block;font-weight:700}
+.sim-campo select{width:100%;min-height:44px;padding:6px 10px;border:1px solid var(--suave);border-radius:7px;background:#fff;color:var(--texto);font:inherit}
+[data-simulador] .botao{min-height:44px;border:1px solid var(--destaque);font:inherit;font-weight:700;cursor:pointer}
+[data-simulador] .botao.claro{background:#fff;color:var(--destaque)}
+[data-simulador] button:disabled{opacity:.4;cursor:default}
+.sim-regras li{display:flex;gap:6px;align-items:center;margin-bottom:6px;padding:6px 8px 6px 12px;min-height:58px;border:1px solid var(--linha);border-left:6px solid var(--certo);background:#fff}
+.sim-regras .bloquear{border-left-color:var(--errado)}
+.sim-regras .padrao{background:none;border-style:dashed;border-left-style:solid}
+.sim-texto{flex:1;min-width:0;line-height:1.35}
+.sim-mini{flex:none;width:44px;height:44px;border:1px solid var(--linha);border-radius:7px;background:#fff;color:var(--texto);font:inherit;cursor:pointer}
+.sim-acessos li{margin-bottom:6px;padding:9px 14px;border:1px solid var(--linha);border-left:6px solid var(--suave);background:#fff;line-height:1.4}
+.sim-acessos strong,.sim-acessos span{display:block}
+.sim-acessos span{font-size:.94rem}
+.sim-acessos .sim-certo{border-left-color:var(--certo)}
+.sim-acessos .sim-errado{border-left-color:var(--errado)}
+.sim-resumo{font-weight:700}
+.sim-fixo>:last-child{margin-bottom:0}.sim-fixo{margin-bottom:18px}
+.sim-nota{margin:14px 0 0;color:var(--suave);font-size:.92rem}
+.sim-expressao{display:block;margin-bottom:14px;padding:12px 14px;border:1px solid var(--linha);background:#fff;font-size:1rem;overflow-wrap:anywhere}
+.sim-dados{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:0 0 14px}
+.sim-dados div{padding:8px 12px;border:1px solid var(--linha);background:#fff}
+.sim-dados dt{font-size:.92rem}.sim-dados dd{margin:0;font-weight:700;font-size:1.12rem}
+.sim-verba{display:block;margin-bottom:14px}
+.sim-verba input{display:block;width:100%;height:44px;margin:0;accent-color:var(--destaque)}
+.sim-barras{margin-bottom:12px}
+.sim-barras>div{display:grid;grid-template-columns:110px minmax(0,1fr) 110px;gap:10px;align-items:center;margin-bottom:6px}
+.sim-barras strong{text-align:right}
+.sim-barra{height:26px;background:var(--suave)}
+.sim-barras>div:last-child .sim-barra{background:var(--errado)}
+.sim-barras.lucro>div:last-child .sim-barra{background:var(--certo)}
+.sim-tela{display:block;width:100%;aspect-ratio:16/5;border:1px solid var(--linha);touch-action:manipulation}
+[data-simulador] .sim-pular{display:block;width:100%;min-height:64px;margin:10px 0 14px;font-size:1.15rem;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.sim-tabela{width:100%;border-collapse:collapse;background:#fff}
+.sim-tabela th,.sim-tabela td{padding:8px 10px;border:1px solid var(--linha);text-align:left}
+@media(max-width:560px){[data-simulador]{padding:16px 14px}.sim-fixo{position:sticky;top:0;z-index:5;margin:0 -14px 16px;padding:10px 14px;border-bottom:1px solid var(--linha);background:var(--cartao);box-shadow:0 4px 10px #0001}.sim-fixo .sim-dados{grid-template-columns:repeat(3,minmax(0,1fr))}.sim-fixo .sim-dados div{padding:6px 8px;line-height:1.3}.sim-fixo .sim-barras>div{grid-template-columns:92px minmax(0,1fr) 92px;margin-bottom:2px;font-size:.88rem}.sim-fixo .sim-barra{height:16px}.sim-opcoes{display:grid;grid-template-columns:1fr 1fr;gap:6px}.sim-opcoes label{margin:0}.sim-dados{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{[data-simulador]{display:none}}
